@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小鱼 · 短视频编导 / 摄影</title>
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="preconnect" href="https://sf3-scmcdn-cn.feishucdn.com" crossorigin>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&display=swap">
+<style>
+  :root{
+    --bg:#F7F5F2;
+    --paper:#FFFFFF;
+    --ink:#141414;
+    --gray:#6F6F6F;
+    --line:#E4E0D9;
+    --accent:#D93A2B;
+    --serif:"Instrument Serif","Songti SC","Source Han Serif SC","STSong",serif;
+    --sans:"Inter","PingFang SC","Microsoft YaHei","Source Han Sans SC",sans-serif;
+    --maxw:1240px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.65;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  button{font-family:inherit;cursor:pointer}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+
+  /* ===== 入场动效 ===== */
+  @keyframes fade-rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+  .rise{opacity:0}
+  .rise.in{animation:fade-rise .8s ease-out forwards}
+  .rise.d1{animation-delay:.2s}.rise.d2{animation-delay:.4s}
+  @media (prefers-reduced-motion:reduce){
+    .rise{opacity:1;animation:none}
+    html{scroll-behavior:auto}
+  }
+
+  /* ===== 导航 ===== */
+  .nav{position:sticky;top:0;z-index:50;background:rgba(247,245,242,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;justify-content:space-between;align-items:center;height:72px}
+  .brand{font-family:var(--serif);font-size:24px;letter-spacing:-.01em}
+  .brand small{display:block;font-family:var(--sans);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gray);margin-top:-2px}
+  .nav-links{display:flex;gap:30px;font-size:14px}
+  .nav-links a{color:var(--gray);transition:color .2s}
+  .nav-links a.active,.nav-links a:hover{color:var(--ink)}
+  .nav-cta{font-size:13px;font-weight:500;border:1px solid var(--ink);border-radius:999px;padding:9px 18px;transition:.2s}
+  .nav-cta:hover{background:var(--ink);color:#fff;transform:scale(1.03)}
+
+  /* ===== Hero ===== */
+  .hero{min-height:calc(100vh - 72px);display:flex;flex-direction:column;justify-content:center;text-align:center;padding:60px 0 80px;position:relative;overflow:hidden}
+  .hero-bg{position:absolute;inset:0;z-index:0}
+  .hero-bg img{width:100%;height:100%;object-fit:cover;opacity:.6}
+  .hero-shade{position:absolute;inset:0;z-index:0;background:linear-gradient(to bottom,var(--bg) 0%,rgba(247,245,242,.28) 50%,var(--bg) 100%)}
+  .hero .wrap{position:relative;z-index:1}
+  .hero-eyebrow{font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--gray);margin-bottom:28px}
+  .hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(28px,4.2vw,52px);line-height:1.2;letter-spacing:-.01em;max-width:24ch;margin:0 auto}
+  .hero h1 em{font-style:italic;color:var(--gray)}
+  .hero-sub{max-width:560px;margin:32px auto 0;font-size:clamp(15px,1.5vw,18px);color:var(--gray);line-height:1.8}
+  .hero-cta{display:flex;gap:16px;justify-content:center;margin-top:40px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:500;border-radius:999px;padding:15px 30px;transition:.2s}
+  .btn-dark{background:var(--ink);color:#fff}
+  .btn-dark:hover{transform:scale(1.03)}
+  .btn-ghost{border:1px solid var(--ink);color:var(--ink)}
+  .btn-ghost:hover{background:var(--ink);color:#fff}
+  .hero-meta{margin-top:48px;display:flex;gap:28px;justify-content:center;flex-wrap:wrap;font-size:13px;color:var(--gray)}
+
+  /* ===== 章节通用 ===== */
+  section.block{padding:96px 0}
+  .sec-head{display:flex;align-items:baseline;gap:20px;margin-bottom:44px;flex-wrap:wrap}
+  .sec-num{font-family:var(--serif);font-size:clamp(28px,3.5vw,40px);color:var(--accent)}
+  .sec-title{font-family:var(--serif);font-weight:400;font-size:clamp(26px,3.2vw,36px);letter-spacing:-.01em}
+  .sec-role{margin-left:auto;font-size:13px;color:var(--gray);border:1px solid var(--line);border-radius:999px;padding:6px 14px;white-space:nowrap}
+
+  .lead-para{font-family:var(--serif);font-size:clamp(19px,2.2vw,24px);line-height:1.7;max-width:64ch}
+  .outcome{font-size:15px;color:var(--gray);max-width:56ch;margin-top:16px;line-height:1.8}
+
+  /* 图文交错 */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+  .split.single{grid-template-columns:1fr}
+  .split.rev > .split-media{order:2}
+  .split-media img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px}
+  .split-media .media-ph{aspect-ratio:16/10}
+
+  /* 网格 */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:6px;overflow:hidden;transition:.2s}
+  .card:hover{border-color:var(--ink)}
+  .card-media{position:relative;aspect-ratio:4/3;background:#ECE8E1;overflow:hidden}
+  .card-media img{width:100%;height:100%;object-fit:cover}
+  .card-body{padding:18px 18px 20px}
+  .card-cat{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray);margin-bottom:6px}
+  .card-title{font-family:var(--serif);font-size:19px}
+  .card-desc{font-size:13.5px;color:var(--gray);margin-top:6px}
+  .badge{display:inline-flex;align-items:center;font-size:12px;color:var(--accent);border:1px solid rgba(217,58,43,.3);border-radius:999px;padding:4px 10px;margin-top:10px}
+
+  /* 视频占位 */
+  .media-ph{border:1.5px dashed var(--line);border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--gray);background:repeating-linear-gradient(45deg,#F0ECE5,#F0ECE5 12px,#ECE7DE 12px,#ECE7DE 24px)}
+  .media-ph .play{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--gray);display:flex;align-items:center;justify-content:center}
+  .media-ph .play svg{width:15px;height:15px}
+  .media-ph small{font-size:12px;letter-spacing:.05em}
+
+  /* 视频占位网格 */
+  .v-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .v-grid .media-ph{aspect-ratio:16/10}
+  .v-grid video{width:60%;aspect-ratio:9/16;object-fit:cover;border-radius:6px;display:block;background:#000;margin:0 auto}
+  .split-media video{width:100%;border-radius:6px;display:block}
+  .slot-img{width:30%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;display:block;margin:0 auto}
+  .uni-video{width:100%;height:100%;object-fit:cover;display:block}
+  /* 人像三图 */
+  .photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .photo-grid img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:6px}
+
+  /* 子板块 */
+  .sub{margin-top:56px;padding-top:44px;border-top:1px solid var(--line)}
+  .sub-head{display:flex;align-items:baseline;gap:16px;margin-bottom:24px;flex-wrap:wrap}
+  .sub-name{font-family:var(--serif);font-size:22px}
+  .sub-tag{font-size:12px;color:var(--gray)}
+
+  /* About */
+  .about-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:56px;align-items:start}
+  .about-photo{max-width:60%}
+  .about-photo img{width:100%;height:auto;display:block;border-radius:6px}
+  .bio p{font-size:16px;line-height:1.9;margin-bottom:18px;max-width:56ch}
+  .bio p:first-of-type{font-family:var(--serif);font-size:21px;line-height:1.7}
+  .timeline{margin-top:40px}
+  .tl-item{display:grid;grid-template-columns:110px 22px 1fr;gap:0;padding:20px 0;border-top:1px solid var(--line)}
+  .tl-item:last-child{border-bottom:1px solid var(--line)}
+  .tl-year{font-weight:500;color:var(--gray);font-size:14px}
+  .tl-dot{position:relative;justify-self:center}
+  .tl-dot::before{content:"";position:absolute;top:7px;left:50%;transform:translateX(-50%);width:8px;height:8px;border-radius:50%;background:var(--accent)}
+  .tl-body h3{font-size:15px;font-weight:500}
+  .tl-body p{font-size:13.5px;color:var(--gray);margin-top:3px}
+  .skill-table{margin-top:24px;border-top:1px solid var(--line)}
+  .skill-row{display:grid;grid-template-columns:210px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+  .skill-row .sk{font-weight:500;font-size:15px}
+  .skill-row .ev{font-size:14px;color:var(--gray)}
+  .tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .tag{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:6px 13px;color:var(--gray)}
+  .honors{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+
+  /* Contact */
+  .contact-box{background:var(--ink);color:#fff;border-radius:10px;padding:clamp(36px,5vw,56px)}
+  .contact-box h2{font-family:var(--serif);font-weight:400;font-size:clamp(28px,4vw,40px)}
+  .contact-box p.lead{color:#B9B2A8;max-width:46ch;margin-top:16px}
+  .contact-list{display:flex;flex-direction:column;gap:18px;margin-top:28px}
+  .contact-list .label{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#8A837B;display:block;margin-bottom:4px}
+  .contact-list a,.contact-list div{font-size:16px}
+
+  footer{border-top:1px solid var(--line);padding:28px 0}
+  .foot-in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--gray)}
+
+  /* ===== 响应式 ===== */
+  @media (max-width:900px){
+    .split,.about-grid{grid-template-columns:1fr;gap:32px}
+    .split.rev > .split-media{order:0}
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .skill-row{grid-template-columns:1fr;gap:6px}
+    .sec-role{margin-left:0;white-space:normal}
+    section.block{padding:64px 0}
+  }
+  @media (max-width:560px){
+    .grid{grid-template-columns:1fr}
+    .v-grid{grid-template-columns:1fr}
+    .photo-grid{grid-template-columns:1fr 1fr}
+    .nav-links{gap:16px}
+    .nav-cta{display:none}
+    .tl-item{grid-template-columns:84px 18px 1fr}
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#/home" data-nav="home">小鱼<small>Xiaoyu · Portfolio</small></a>
+    <div class="nav-links">
+      <a href="#/home" data-nav="home">首页</a>
+      <a href="#/work" data-nav="work">作品</a>
+      <a href="#/about" data-nav="about">关于我</a>
+      <a href="#/contact" data-nav="contact">联系</a>
+    </div>
+    <a class="nav-cta" href="#/contact" data-nav="contact">Start a project</a>
+  </div>
+</nav>
+
+<main id="app"></main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span>© 2026 小鱼</span>
+    <span>短视频编导 · 拍剪 · 摄影</span>
+  </div>
+</footer>
+
+<script>
+/* ===== 素材映射（持久链接） ===== */
+var P="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/";
+var IMG={
+  tea:P+"R4bfbCjmoohfYlxGYGgc4wzAn9b",
+  bw:P+"JPBlbJfcEoYBZ7xPUnhcwkIKnZj",
+  butterfly:P+"YRMOb4uFmoIBv8xm4edckb3LniX",
+  lolita:P+"Jfp4bvV9qoQGTNx8boCcZmdon1f",
+  brown:P+"AmiRbEEPQoGjRFxtDT3cIuSbnac",
+  triptych:P+"Qdnkb85QeoWdTkxcFcTcDVq7nHf",
+  mom:P+"IlRpbcQn2o7oKXx7RpRc1YqrnYD",
+  clock:P+"V1oVbDCnyojKuIxzaeYchMcrnhe",
+  painter:P+"OZbqbHcrNo13yxx15VvcCp0InZ9",
+  green:P+"RGqLbtYd2oetJmxuCSocZI4pn4c",
+  redblur:P+"BvFIbYkipo1bT7xHu0UcgO3pnzf",
+  blue:P+"F30obRupNoWZpaxto4EcekxGnBe",
+  metro:P+"MbztbkNhZoywXrxHwp6cEnTrnjc",
+  doll:P+"Il5Fbj6YDorrj5xkG6kcsPlNnbc",
+  river:P+"KwYfbRdYRoVNACxnBBIc5JU7nng",
+  raft:P+"O5f5bcLJHoq4SZxndSSci3lbnle",
+  umbrella:P+"GmJcbHhx3ogNypxl65GcHOZ8n7c",
+  grassland:P+"PWmybOFyjoqyOAxgN0fc2JELnNh",
+  watermelon:P+"UHyHbHvuao4yJwxtOY2cnHLLngd",
+  fish:P+"J3ThbdCPIo3SEBx1ixMcmgMbntc",
+  pingdao:P+"XvM5bugVpoeybYx48TYc2r2wnLf",
+  birthday:P+"AElBbCFDsoiJRTxQonVcDrOdnfc",
+  xingdui:P+"XSrQbzxGoo8DEVxFCV7cVXQdnbg",
+  sunset:P+"B08wbEQadoWwCkxrMSNcVVKynhg",
+  memory:P+"SK8JbYoy8osPInxdcAKcNB07nzb",
+  wood:P+"QehmbZcYto6l9ZxDbExcz4Jcnsd",
+  vine:P+"IWrTbhsXZoSwSIxTZ62ckKGKnff",
+  painterfilm:P+"YHnMbPiI4oDP4oxNCKHcS7r8nhb",
+  daka:P+"BxaUbzhUgo9Ip7xFMEIcOczknac",
+  dakaPpt:P+"D1zSbnMcFoovLmx8LuAcH9fynFg",
+  firstfilm:P+"Xni4baPMkoWIjtx1ch3cO3sgnNd",
+  firstscreen:P+"PBtDb23GKooyjqxa87bcieFanbf",
+  resume:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/X5Nab6uEZozGhpxpm0hcFIyMnJd",
+  tv:P+"PMAlblKLvo0PsSxan0KcTXe5nRb"
+};
+
+/* ===== 经历板块：每节只突出角色与成果 ===== */
+var SECTIONS=[
+  {
+    id:"jiaqing", num:"01", title:"嘉晴文化传媒 · MCN机构", role:"短视频编导 · 2026",
+    subs:[
+      {name:"达人主页", tag:"素人孵化 · 人设 / 变装 / 带货 / 商单", slots:6, prefix:"daren", media:"video",
+        outcome:"服务素人达人为主，兼顾 KOL 商单；产出化妆师人设、变装、带货短视频与星图商单内容，参与素人账号 0-1 孵化。参与孵化的达人 keter，日播小彩类目做到 7k-8k GMV。"},
+      {name:"直播预热", tag:"直播引流短视频", slots:6, prefix:"live", media:"video",
+        outcome:"为达人直播制作预热短视频，配合直播节奏迭代；预热视频引流成交占比 30%-40%。"}
+    ]
+  },
+  {
+    id:"ailing", num:"02", title:"独特艾琳 · 品牌个护账号", role:"编导 · 编拍剪一体 · 2026", slots:2, prefix:"ailin", media:"video",
+    outcome:"负责个护品牌官方账号短视频，从脚本构思、拍摄、灯光到剪辑上线全流程；持续产出内容，助力店铺账号日均 GMV 稳定 2w+（店铺整体大盘）。"
+  },
+  {
+    id:"livestream", num:"03", title:"数字场景科技", role:"直播技术支持 / 虚拟场景搭建 · 2025", slots:2, prefix:"tech", media:"video",
+    outcome:"负责直播间虚拟场景搭建与灯光方案的设计、调试与落地执行；参与哈尔滨文旅冬季旅游季直播间、《斗破苍穹》手游开服上线直播的场景与灯光搭建，保障画面效果与播出稳定性。"
+  },
+  {
+    id:"kedu", num:"04", title:"蝌蚪旅游 · 文旅旅拍", role:"摄影师 · 2024",
+    outcome:"负责文旅旅拍外景人像拍摄、现场构图与画面把控，按拍摄主题完成人像视觉呈现与素材整理。",
+    img:["lolita","butterfly","brown"]
+  },
+  {
+    id:"tv", num:"05", title:"市级电视台 · 实习编导 / 记者", role:"采编 · 拍摄 · 剪辑 · 2023",
+    outcome:"负责节目采编、嘉宾采访与后期剪辑；独立完成人物访谈、素材拍摄与剪辑输出，代表项目为华光国瓷专题采访与内容制作。",
+    slots:1, prefix:"tv", media:"img", img:"tv"
+  }
+];
+
+/* 其他精选作品 */
+var UNI_WORKS=[
+  {img:"wood", title:"《入木三分》", cat:"纪录片 · 摄影 / 一级调色", note:"非遗手工艺人物纪实"},
+  {img:"vine", title:"《风摇蔓影》", cat:"纪录片 · 摄影 / 剪辑", note:"乡村种植题材纪实"},
+  {img:"memory", title:"《记忆》", cat:"AIGC 广告短片", note:"情感向家庭题材"},
+  {img:"daka", title:"《大咖自救计划》", cat:"广告 · 策划 / 导演", note:"入围第二十二届上海国际大学生广告节", gal:"dakaPpt"},
+  {img:null, video:"ad", title:"美妆广告", cat:"品牌 / 美妆广告", note:""}
+];
+
+/* ===== 渲染 ===== */
+var app=document.getElementById("app");
+
+function pendingBox(label){
+  return '<div class="media-ph"><div class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div><small>'+(label||"成片视频待补充")+'</small></div>';
+}
+function pendingSlots(n,prefix,media,imgKey){
+  if(media==="img"){
+    var src=imgKey?IMG[imgKey]:"videos/"+prefix+".jpg";
+    return '<img class="slot-img" src="'+src+'" alt="电视台访谈拍摄现场">';
+  }
+  var box="";
+  for(var i=0;i<(n||1);i++){
+    box+='<video controls preload="metadata" playsinline><source src="videos/'+prefix+(i+1)+'.mp4" type="video/mp4"></video>';
+  }
+  return '<div class="v-grid">'+box+'</div>';
+}
+function photoGrid(keys){
+  return '<div class="photo-grid">'+keys.map(function(k){
+    return '<img src="'+IMG[k]+'" alt="">';
+  }).join("")+'</div>';
+}
+
+function renderHome(){
+  app.innerHTML=
+  '<section class="hero">'+
+    '<div class="hero-bg" aria-hidden="true"><img src="'+IMG.raft+'" alt=""></div>'+
+    '<div class="hero-shade" aria-hidden="true"></div>'+
+    '<div class="wrap">'+
+      '<div class="hero-eyebrow rise">Portfolio · 2026</div>'+
+      '<h1 class="rise d1">重要的不是故事讲什么，<br>而是故事<em>怎么讲</em>。</h1>'+
+      '<p class="hero-sub rise d2">从脚本、镜头到剪辑上线，让内容既说得清楚，也留得住人。</p>'+
+      '<div class="hero-cta rise d2">'+
+        '<a class="btn btn-dark" href="#/work" data-nav="work">查看作品</a>'+
+        '<a class="btn btn-ghost" href="#/contact" data-nav="contact">联系我</a>'+
+      '</div>'+
+      '<div class="hero-meta rise d2"><span>编导 · 拍剪 · 摄影</span><span>达人内容 · 品牌短视频</span><span>影像短片与摄影</span></div>'+
+    '</div>'+
+  '</section>';
+  observeRise();
+}
+
+function sectionMedia(s){
+  if(s.slots) return pendingSlots(s.slots, s.prefix, s.media, s.img);
+  if(s.img && s.img.length) return photoGrid(s.img);
+  return "";
+}
+
+function renderWork(){
+  var html='<section class="block"><div class="wrap">'+
+    '<div class="sec-head rise"><span class="sec-num">·</span><h2 class="sec-title">作品</h2></div>';
+
+  SECTIONS.forEach(function(s){
+    html+='<section class="block" style="padding:56px 0 0">'+
+      '<div class="sec-head rise"><span class="sec-num">'+s.num+'</span><h3 class="sec-title">'+s.title+'</h3><span class="sec-role">'+s.role+'</span></div>';
+    if(s.subs){
+      s.subs.forEach(function(sub,i){
+        html+='<div class="sub rise">'+
+          '<div class="sub-head"><span class="sub-name">'+sub.name+'</span><span class="sub-tag">'+sub.tag+'</span></div>'+
+          '<div class="split">'+
+            '<div><p class="lead-para">'+sub.name+'</p><p class="outcome">'+sub.outcome+'</p></div>'+
+            '<div class="split-media">'+pendingSlots(sub.slots, sub.prefix, sub.media)+'</div>'+
+          '</div></div>';
+      });
+    }else{
+      var media=sectionMedia(s);
+      html+='<div class="split'+(media?'':' single')+'">'+
+        '<div><p class="lead-para">'+s.title+'</p><p class="outcome">'+s.outcome+'</p></div>'+
+        (media?'<div class="split-media">'+media+'</div>':'')+
+      '</div>';
+    }
+    html+='</section>';
+  });
+
+  /* 其他精选作品 */
+  html+='<section class="block" style="padding:56px 0 0"><div class="sec-head rise"><span class="sec-num">06</span><h3 class="sec-title">其他精选作品</h3></div>'+
+    '<div class="grid">'+UNI_WORKS.map(function(w){
+      var media=w.img?'<img src="'+IMG[w.img]+'" alt="'+w.title+'">':(w.video?'<video controls preload="metadata" playsinline class="uni-video"><source src="videos/'+w.video+'.mp4" type="video/mp4"></video>':pendingBox());
+      var badge=w.note?'<span class="badge">'+w.note+'</span>':'';
+      return '<article class="card rise"><div class="card-media">'+media+'</div>'+
+        '<div class="card-body"><div class="card-cat">'+w.cat+'</div><div class="card-title">'+w.title+'</div>'+badge+'</div></article>';
+    }).join("")+'</div></section>';
+
+  html+='</div></section>';
+  app.innerHTML=html;
+  observeRise();
+}
+
+var TIMELINE=[
+  {year:"2023",title:"市级电视台 · 实习编导 / 记者",p:"节目采编、嘉宾采访与后期剪辑；独立完成人物访谈、拍摄与剪辑，代表项目华光国瓷专题。"},
+  {year:"2024",title:"蝌蚪旅游 · 摄影师",p:"文旅旅拍外景人像拍摄、构图与画面把控。"},
+  {year:"2025",title:"数字场景科技 · 直播技术支持 / 虚拟场景搭建",p:"直播间虚拟场景与灯光方案设计、调试与落地。"},
+  {year:"2026",title:"独特艾琳 · 编导",p:"个护品牌短视频编拍剪一体，从脚本到上线全流程。"},
+  {year:"2026",title:"嘉晴文化传媒 · 编导",p:"达人账号内容策划、拍摄与剪辑，覆盖人设、预热、带货与商单。"},
+  {year:"教育",title:"河北传媒学院 · 摄影 本科",p:"系统学习影像与摄影，在校成绩专业前列。"}
+];
+var SKILLS=[
+  {sk:"短视频全链路编拍剪",ev:"选题 → 脚本 → 拍摄灯光 → 剪辑上线，完整闭环｜独特艾琳、嘉晴文化传媒"},
+  {sk:"达人 / 人设内容策划",ev:"素人 0-1 人设、变装、直播预热与商单内容｜嘉晴文化传媒"},
+  {sk:"人像镜头与灯光把控",ev:"棚拍人像、短片摄影、直播灯光方案｜人像系列、松下短片、直播项目"},
+  {sk:"纪实叙事与人物访谈",ev:"人物专题采访、非遗纪录片拍摄｜华光国瓷专题、《入木三分》"}
+];
+var HONORS=[
+  "2024 FIRST 青年电影展主动放映首站 · 摄影组",
+  "摄影作品《她》入选「邂逅-蓝」全国古典影像作品展 · 优秀作品奖",
+  "2024 第十二期 LCB 松下高校训练营 · 最佳摄影奖",
+  "广告《大咖自救计划》入围第二十二届上海国际大学生广告节"
+];
+
+function renderAbout(){
+  var tl=TIMELINE.map(function(t){
+    return '<div class="tl-item"><div class="tl-year">'+t.year+'</div><div class="tl-dot"></div>'+
+      '<div class="tl-body"><h3>'+t.title+'</h3><p>'+t.p+'</p></div></div>';
+  }).join("");
+  var sk=SKILLS.map(function(s){
+    return '<div class="skill-row"><div class="sk">'+s.sk+'</div><div class="ev">'+s.ev+'</div></div>';
+  }).join("");
+  var honors=HONORS.map(function(h){return '<span class="tag">'+h+'</span>';}).join("");
+  app.innerHTML=
+  '<section class="block"><div class="wrap about-grid">'+
+    '<div class="about-photo rise"><img src="'+IMG.tea+'" alt="小鱼"></div>'+
+    '<div class="bio rise d1">'+
+      '<p>我是小鱼，鱼和熊掌，我都要。</p>'+
+      '<p>对情绪、细节敏感，善于捕捉人物微妙的状态，这是我创作内容的起点。</p>'+
+      '<p>我做过电视台的采访，拍过文旅的人像，搭过直播间的灯光和场景，也在品牌账号和达人团队里，把一条视频从脚本做到上线。</p>'+
+      '<p>目前在杭州找编导、拍剪方向的机会，也接内容合作。</p>'+
+      '<div class="timeline">'+tl+'</div>'+
+      '<h3 style="font-family:var(--serif);font-weight:400;font-size:22px;margin-top:40px">能力与佐证</h3>'+
+      '<div class="skill-table">'+sk+'</div>'+
+      '<div class="tools"><span class="tag">Pr</span><span class="tag">Ae</span><span class="tag">Ps</span><span class="tag">Lr</span><span class="tag">剪映</span><span class="tag">即梦</span></div>'+
+      '<div class="honors">'+honors+'</div>'+
+      '<h3 style="font-family:var(--serif);font-weight:400;font-size:22px;margin-top:40px">关于这里</h3>'+
+      '<p style="margin-top:16px">这个小小天地里的每一张照片、每一帧视频都是我走过的路，我的亲身经历与所见所闻。这里不止是一个作品集，感谢你的到来。</p>'+
+    '</div>'+
+  '</div></section>';
+  observeRise();
+}
+
+function renderContact(){
+  app.innerHTML=
+  '<section class="block"><div class="wrap">'+
+    '<div class="contact-box rise">'+
+      '<h2>Let’s Work Together</h2>'+
+      '<p class="lead">求职机会与内容合作都欢迎，我会尽快回复。</p>'+
+      '<div class="contact-list">'+
+        '<div><span class="label">邮箱</span><a href="mailto:2488440518@qq.com">2488440518@qq.com</a></div>'+
+        '<div><span class="label">电话</span><a href="tel:18658295682">186 5829 5682</a></div>'+
+        '<div><span class="label">方向</span><div>短视频编导 · 拍剪 · 摄影｜达人内容 / 品牌短视频</div></div>'+
+      '</div>'+
+    '</div>'+
+  '</div></section>';
+  observeRise();
+}
+
+/* ===== 入场观察器 ===== */
+var io=null;
+function observeRise(){
+  if(!("IntersectionObserver" in window)){
+    app.querySelectorAll(".rise").forEach(function(e){e.classList.add("in")});
+    return;
+  }
+  if(!io){
+    io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target);}
+      });
+    },{threshold:.12});
+  }
+  app.querySelectorAll(".rise:not(.in)").forEach(function(e){io.observe(e)});
+}
+
+/* ===== 路由 ===== */
+function setActiveNav(key){
+  document.querySelectorAll(".nav-links a").forEach(function(a){
+    a.classList.toggle("active",a.dataset.nav===key);
+  });
+}
+function router(){
+  var h=(location.hash.replace(/^#\/?/,"")||"home");
+  var parts=h.split("/");
+  if(parts[0]==="work"){renderWork();setActiveNav("work");}
+  else if(parts[0]==="about"){renderAbout();setActiveNav("about");}
+  else if(parts[0]==="contact"){renderContact();setActiveNav("contact");}
+  else{renderHome();setActiveNav("home");}
+  window.scrollTo({top:0,behavior:"auto"});
+}
+window.addEventListener("hashchange",router);
+document.querySelectorAll("[data-nav]").forEach(function(a){
+  a.addEventListener("click",function(){if(a.dataset.nav)setActiveNav(a.dataset.nav);});
+});
+router();
+</script>
+</body>
+</html>
